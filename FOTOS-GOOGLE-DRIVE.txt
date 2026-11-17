@@ -81,3 +81,25 @@ Como funciona:
   o envio é mais rápido e ocupa menos espaço no Drive.
 - Segurança: o script só entrega imagens que estejam dentro da pasta
   "Relatorio do Culto - Fotos".
+
+-------------------------------------------------------------
+SE AS FOTOS NÃO APARECEM NO PDF — TESTE RÁPIDO
+-------------------------------------------------------------
+Na app: Definições -> secção "Fotos (Google Drive)" -> botão
+"Testar ligação às fotos". O resultado diz o que falta:
+
+  ✅ Tudo certo ........ está a funcionar; as fotos entram no PDF.
+  ❌ "não é a versão nova" -> o script ainda não foi publicado como
+     NOVA VERSÃO (passos 3 e 4 acima) ou o acesso não está como
+     "Qualquer pessoa" (Quem tem acesso: Qualquer pessoa).
+  ❌ "Não foi possível ligar" -> sem internet, ou o endereço (URL)
+     colado no index.html está incompleto/errado.
+  ⚠️ "não está na pasta" -> a foto não está na pasta do Drive
+     "Relatorio do Culto - Fotos".
+
+Também pode testar no navegador: abra o endereço do script (o que
+termina em /exec). Se aparecer {"ok":false,"error":"sem id"} o script
+está atualizado. Se aparecer uma página de erro, falta a nova versão.
+
+Ao gerar o PDF, a app também avisa o motivo quando não consegue
+incluir as fotos.

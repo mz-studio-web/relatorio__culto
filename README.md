@@ -6,6 +6,8 @@ Funciona **offline**, instala-se no telemóvel como uma app e guarda o históric
 ## ✨ Funcionalidades
 - Contagem de presenças por categoria: **Pais, Mães, Jovens, Adolescentes, Crianças** (com total ao vivo)
 - Subtotais informativos (não somam ao total): **Anciãos, Visitantes, Novos convertidos**
+- **EBD (Escola Bíblica Dominical)**: aba própria com a presença das classes Querubins, Amigos de Jesus, Boa Esperança, Atalaias Masculinos, Atalaias Femininos, Discípulos em Changana, Discípulos em Português e MEPT, com relatório PDF próprio
+- Cada dia tem **dois relatórios**: o do culto e o da EBD (no Histórico e na Estatística)
 - **Tipo de culto**: Santa Ceia · 1º Domingo / Culto Normal / Estudo Bíblico
 - Campos da **Santa Ceia** (só no 1º Domingo): *Membros participantes* e *Tomaram a Ceia*
 - **Dados do culto**: Dirigente, Coristas, Músicos, Protocolos, Leitura oficial, Pregador, Tradutor, Tema, Texto Base
