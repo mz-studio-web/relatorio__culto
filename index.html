@@ -830,6 +830,51 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   .hd-logo{width:52px;height:52px;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;}
   .hd-logo img{width:100%;height:100%;object-fit:contain;}
   @media (min-width:820px){ .hd-logo{width:56px;height:56px;} }
+
+  /* v11: estatística útil */
+  .st-hero{margin:0 0 16px;}
+  .st-hero .delta{width:auto;max-width:100%;flex-wrap:wrap;}
+  .lst-more .lr{border-top:1px solid var(--line);}
+  .lst-btn{margin-top:8px;}
+  .st-hero .when{cursor:default;} .st-hero .when::after{display:none;}
+  .st-hero .total-top{gap:20px;}
+  .st-hero .sub-pill span{white-space:nowrap;}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .kpi span{font-size:13px;line-height:16px;color:var(--text-2);font-weight:500;}
+  .kpi b{font-size:28px;line-height:32px;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;}
+  .kpi small{font-size:12px;line-height:16px;color:var(--muted);}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px 8px 8px;}
+  .trend{display:block;width:100%;height:200px;overflow:visible;}
+  .trend .tline{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .1s forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .trend .tp{cursor:pointer;} .trend .tp .tdot{transition:r .15s var(--ease),fill .15s var(--ease);}
+  .trend .tp.on .tdot{fill:#2B3366;r:6;}
+  .tlegend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:4px 8px 0;font-size:12px;color:var(--muted);}
+  .tlegend i{display:inline-block;width:16px;height:0;border-top:2.5px solid #2B3366;vertical-align:middle;margin-right:6px;}
+  .tlegend i.l2{border-top:2px dashed #8C92C2;} .tlegend i.l3{border-top:1.5px dotted #2B3366;opacity:.6;}
+  .tread{margin:8px 8px 4px;padding:10px 12px;background:var(--ink-soft);border-radius:10px;font-size:13px;line-height:20px;color:var(--text-2);}
+  .tread b{color:var(--text);font-weight:600;}
+  .dl{display:inline-flex;align-items:center;font-size:12px;line-height:16px;font-weight:500;padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums;}
+  .dl.up{color:#1E7A4C;background:#E7F4EC;} .dl.down{color:#B42318;background:#FDECEA;} .dl.eq{color:var(--muted);background:var(--raised);}
+  .gchips{margin-bottom:8px;}
+  .lst{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;}
+  .lr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);animation:fadeIn .25s var(--ease) both;}
+  .lr:first-child{border-top:0;}
+  .lr-d{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .lr-d b{font-size:14px;line-height:20px;font-weight:600;color:var(--text);}
+  .lr-d small{font-size:12px;line-height:16px;color:var(--muted);}
+  .lr-v{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+  .lr-v b{font-size:20px;line-height:24px;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;}
+  .lr-bar,.rk-b{display:block;height:6px;border-radius:3px;background:var(--raised);overflow:hidden;margin-top:6px;}
+  .lr-bar i,.rk-b i{display:block;height:100%;background:var(--ink);border-radius:3px;transform-origin:left;transform:scaleX(var(--w));transition:transform .5s var(--ease);}
+  .rank{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:8px 16px;}
+  .rk{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr auto auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);}
+  .rk:first-child{border-top:0;}
+  .rk-n{font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rk-b{margin-top:0;}
+  .rk b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:32px;text-align:right;}
+  .rk small{font-size:12px;color:var(--muted);min-width:42px;text-align:right;font-variant-numeric:tabular-nums;}
   /* Movimento: só o que explica algo */
   @keyframes pgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
   @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
@@ -1624,6 +1669,120 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       out+='<text x="'+(w-46)+'" y="'+(y+17)+'" font-size="12" font-weight="500" fill="#171717">'+it.value+'</text>';});
     return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="display:block">'+out+'</svg>';
   }
+  /* ===== Estatística: indicadores úteis (média, tendência, lista agrupada) ===== */
+  var statsGroup={culto:"culto",ebd:"ebd"}, statsSel={culto:null,ebd:null};
+  var PT_MES_CURTO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function dShort(iso){ var d=new Date(iso.substring(0,10)+"T12:00:00"); if(isNaN(d))return iso; return d.getDate()+" "+PT_MES_CURTO[d.getMonth()]+" "+String(d.getFullYear()).substring(2); }
+  function dDay(iso){ var d=new Date(iso.substring(0,10)+"T12:00:00"); return isNaN(d)?"":PT_DIAS[d.getDay()].split("-")[0]; }
+  function weekKey(iso){ var d=new Date(iso.substring(0,10)+"T12:00:00"); var wd=(d.getDay()+6)%7; d.setDate(d.getDate()-wd); return d.toISOString().substring(0,10); }
+  function avgOf(a){ return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:0; }
+  function r0(x){ return Math.round(x); }
+  function r1(x){ return (Math.round(x*10)/10).toString().replace(".",","); }
+  function pctTxt(x){ return (Math.round(x*10)/10).toString().replace(".",",")+"%"; }
+  function insightItems(kind,recs){
+    var it=recs.map(function(r){
+      if(kind==="ebd"){ var comp={}; EBD_CLASSES.forEach(function(c){comp[c]=ebdN(r,c);}); return {d:r.data||"",t:"EBD",p:ebdTot(r),v:0,n:ebdNov(r),a:0,comp:comp,r:r}; }
+      var c={}; CATS.forEach(function(cc){c[cc.name]=(r.counts&&r.counts[cc.name])||0;});
+      var p=r.total!=null?r.total:CATS.reduce(function(s,cc){return s+c[cc.name];},0);
+      return {d:r.data||"",t:tShort(r.tipo||"Culto Normal"),tf:r.tipo||"Culto Normal",p:p,v:visT(r),n:r.novos||0,a:ancT(r),comp:c,cm:r.ceiaMembros||0,ct:r.ceiaTomaram||0,r:r};
+    }).filter(function(x){return x.d;});
+    it.sort(function(a,b){return a.d.localeCompare(b.d);});
+    return it;
+  }
+  function trendSvg(it,avg){
+    var W=358,H=200,pl=8,pr=8,pt=24,pb=28, n=it.length;
+    var vmax=Math.max.apply(null,it.map(function(x){return x.p;}).concat([1])), vmin=Math.min.apply(null,it.map(function(x){return x.p;}));
+    var span=Math.max(10,vmax-vmin), mn=Math.max(0,vmin-span*0.6), mx=vmax+span*0.35;
+    function X(i){ return n===1?W/2:pl+(W-pl-pr)*i/(n-1); }
+    function Y(v){ return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn)); }
+    var pts=it.map(function(x,i){return [X(i),Y(x.p)];});
+    var line=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+    var area=n>1?line+" L"+X(n-1).toFixed(1)+" "+(H-pb)+" L"+X(0).toFixed(1)+" "+(H-pb)+" Z":"";
+    var wdw=n>=8?4:(n>=4?3:0), ma="";
+    if(wdw){ var mp=[]; for(var i=wdw-1;i<n;i++){ var s=0; for(var k=i-wdw+1;k<=i;k++)s+=it[k].p; mp.push([X(i),Y(s/wdw)]); }
+      ma='<path d="'+mp.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ")+'" fill="none" stroke="#8C92C2" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>'; }
+    var ya=Y(avg);
+    var grid=[0.25,0.5,0.75].map(function(f){var y=pt+(H-pt-pb)*f;return '<line x1="0" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(23,23,23,.06)"/>';}).join("");
+    var labs=""; var step=Math.max(1,Math.ceil(n/5));
+    for(var j=0;j<n;j+=step){ labs+='<text x="'+X(j).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(j===0&&n>1?'start':'middle')+'" font-size="10" fill="#737373">'+dShort(it[j].d).replace(/ \d\d$/,"")+'</text>'; }
+    if((n-1)%step!==0&&n>1) labs+='<text x="'+X(n-1).toFixed(1)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="#737373">'+dShort(it[n-1].d).replace(/ \d\d$/,"")+'</text>';
+    var dots=pts.map(function(p,i){return '<g class="tp" data-i="'+i+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="14" fill="transparent"/><circle class="tdot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#fff" stroke="#2B3366" stroke-width="2"/></g>';}).join("");
+    return '<svg class="trend" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Presenças por registo">'+
+      '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3366" stop-opacity=".18"/><stop offset="1" stop-color="#2B3366" stop-opacity="0"/></linearGradient></defs>'+grid+
+      (area?'<path d="'+area+'" fill="url(#tg)"/>':'')+
+      '<line x1="0" x2="'+W+'" y1="'+ya.toFixed(1)+'" y2="'+ya.toFixed(1)+'" stroke="#2B3366" stroke-opacity=".35" stroke-dasharray="2 4"/>'+
+      '<text x="'+(W-2)+'" y="'+(ya-6).toFixed(1)+'" text-anchor="end" font-size="10" fill="#2B3366">média '+r0(avg)+'</text>'+ma+
+      (n>1?'<path class="tline" d="'+line+'" fill="none" stroke="#2B3366" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>':'')+dots+labs+'</svg>'+
+      '<div class="tlegend"><span><i class="l1"></i>Presentes</span>'+(wdw?'<span><i class="l2"></i>Média dos últimos '+wdw+'</span>':'')+'<span><i class="l3"></i>Média do período</span></div>';
+  }
+  function buildInsights(kind,recs,cont,head,periodLabel,wireP){
+    var it=insightItems(kind,recs), N=it.length, isE=(kind==="ebd"), word=isE?"EBD":"culto", words=isE?"EBD":"cultos";
+    var ps=it.map(function(x){return x.p;}), avg=avgOf(ps);
+    var hi=it.reduce(function(a,b){return b.p>a.p?b:a;},it[0]), lo=it.reduce(function(a,b){return b.p<a.p?b:a;},it[0]);
+    var trendHtml='';
+    if(N>=2){ var k=Math.min(4,Math.floor(N/2)); var last=avgOf(ps.slice(N-k)), prev=avgOf(ps.slice(N-2*k,N-k)); var ch=prev?((last-prev)/prev*100):0;
+      var cls=ch>0.5?"up":(ch<-0.5?"down":"eq"); var arrow=cls==="up"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>':(cls==="down"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>':'');
+      trendHtml='<div class="delta show '+cls+'">'+arrow+'<b>'+(cls==="eq"?"Estável":(ch>0?"+":"−")+pctTxt(Math.abs(ch)))+'</b> nos últimos '+k+' '+(k===1?word:words)+' ('+r0(last)+' vs '+r0(prev)+')</div>'; }
+    var hero='<div class="total st-hero"><div class="when"><span><b>'+esc2(periodLabel)+'</b><small>'+N+' '+(N===1?word:words)+' registado'+(N===1?'':'s')+'</small></span></div>'+
+      '<div class="total-top"><div><div class="big" id="stAvg">'+r0(avg)+'</div><div class="big-label">Média de presentes por '+word+'</div>'+trendHtml+'</div>'+
+      '<div class="subs"><div class="sub-pill"><b>'+hi.p+'</b><span>Maior · '+dShort(hi.d)+'</span></div><div class="sub-pill"><b>'+lo.p+'</b><span>Menor · '+dShort(lo.d)+'</span></div></div></div></div>';
+    // indicadores
+    var kp=[];
+    var totN=it.reduce(function(s,x){return s+x.n;},0), totP=ps.reduce(function(a,b){return a+b;},0);
+    if(!isE){
+      var vAvg=avgOf(it.map(function(x){return x.v;})), vPct=avg?vAvg/avg*100:0;
+      kp.push('<div class="kpi"><span>Visitantes por culto</span><b>'+r1(vAvg)+'</b><small>'+pctTxt(vPct)+' da presença média. Igrejas que crescem recebem 4–5%.</small></div>');
+      kp.push('<div class="kpi"><span>Novos convertidos</span><b>'+totN+'</b><small>'+(totN?('1 por cada '+r0(totP/totN)+' presenças'):'Nenhum neste período')+'</small></div>');
+      kp.push('<div class="kpi"><span>Anciãos e anciãs por culto</span><b>'+r1(avgOf(it.map(function(x){return x.a;})))+'</b><small>Não somam ao total</small></div>');
+      var ce=it.filter(function(x){return x.cm>0;}); var cm=ce.reduce(function(s,x){return s+x.cm;},0), ct=ce.reduce(function(s,x){return s+x.ct;},0);
+      kp.push('<div class="kpi"><span>Santa Ceia</span><b>'+(cm?pctTxt(ct/cm*100):"—")+'</b><small>'+(cm?('dos membros tomaram, em '+ce.length+' culto'+(ce.length===1?'':'s')):'Sem dados de Santa Ceia')+'</small></div>');
+    } else {
+      var cAvg=avgOf(it.map(function(x){return EBD_CLASSES.filter(function(c){return x.comp[c]>0;}).length;}));
+      kp.push('<div class="kpi"><span>Classes com presença</span><b>'+r1(cAvg)+'</b><small>média de '+EBD_CLASSES.length+' classes por EBD</small></div>');
+      kp.push('<div class="kpi"><span>Novos convertidos</span><b>'+totN+'</b><small>'+(totN?('média de '+r1(totN/N)+' por EBD'):'Nenhum neste período')+'</small></div>');
+    }
+    var kpis='<div class="kpis">'+kp.join("")+'</div>';
+    // tendência
+    var trend='<div class="stat-block"><h4>Presenças ao longo do tempo</h4><div class="tcard">'+trendSvg(it,avg)+'<div class="tread" id="tRead">Toque num ponto para ver o '+word+'</div></div></div>';
+    // composição média
+    var names=isE?EBD_CLASSES:CATS.map(function(c){return c.name;}), shorts=isE?EBD_SHORT:names;
+    var cav=names.map(function(nm){return avgOf(it.map(function(x){return x.comp[nm]||0;}));}), csum=cav.reduce(function(a,b){return a+b;},0), cmax=Math.max.apply(null,cav.concat([0.0001]));
+    var order=names.map(function(_,i){return i;}).sort(function(a,b){return cav[b]-cav[a];});
+    var comp='<div class="stat-block"><h4>Média por '+(isE?'classe':'categoria')+'</h4><div class="rank">'+order.map(function(i){return '<div class="rk"><span class="rk-n">'+shorts[i]+'</span><span class="rk-b"><i style="--w:'+(cav[i]/cmax).toFixed(3)+'"></i></span><b>'+r1(cav[i])+'</b><small>'+(csum?pctTxt(cav[i]/csum*100):"—")+'</small></div>';}).join("")+'</div></div>';
+    // lista agrupada
+    var G=isE?[["ebd","Cada EBD"],["semana","Semana"],["mes","Mês"]]:[["culto","Cada culto"],["semana","Semana"],["mes","Mês"],["tipo","Tipo"]];
+    var g=statsGroup[kind]; if(!G.some(function(x){return x[0]===g;}))g=G[0][0];
+    var chips='<div class="stats-period gchips">'+G.map(function(x){return '<button type="button" class="sp gch'+(g===x[0]?" active":"")+'" data-g="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
+    var list='';
+    if(g==="culto"||g==="ebd"){
+      var rows=it.map(function(x,i){ var pv=i?it[i-1].p:null; var df=pv==null?null:x.p-pv;
+        var dtag=df==null?'<span class="dl eq">primeiro</span>':(df===0?'<span class="dl eq">igual</span>':'<span class="dl '+(df>0?"up":"down")+'">'+(df>0?"+":"−")+Math.abs(df)+'</span>');
+        var meta=isE?(EBD_CLASSES.filter(function(c){return x.comp[c]>0;}).length+' classes'+(x.n?' · '+x.n+' novo(s)':'')):(x.t+(x.v?' · '+x.v+' visit.':'')+(x.n?' · '+x.n+' novo(s)':''));
+        return '<div class="lr"><div class="lr-d"><b>'+dDay(x.d)+', '+dShort(x.d)+'</b><small>'+meta+'</small></div><div class="lr-v"><b>'+x.p+'</b>'+dtag+'</div></div>'; }).reverse();
+      var LIM=8; list='<div class="lst">'+rows.slice(0,LIM).join("")+'<div class="lst-more" hidden>'+rows.slice(LIM).join("")+'</div></div>'+(rows.length>LIM?'<button type="button" class="hist-export lst-btn">Mostrar todos ('+rows.length+')</button>':'');
+    } else {
+      var gm={}, go=[];
+      it.forEach(function(x){ var key=g==="semana"?weekKey(x.d):(g==="mes"?x.d.substring(0,7):x.t); if(!gm[key]){gm[key]={k:key,ps:[]};go.push(gm[key]);} gm[key].ps.push(x.p); });
+      if(g==="tipo") go.sort(function(a,b){return avgOf(b.ps)-avgOf(a.ps);}); else go.sort(function(a,b){return b.k.localeCompare(a.k);});
+      var gmax=Math.max.apply(null,go.map(function(o){return avgOf(o.ps);}).concat([1]));
+      list='<div class="lst">'+go.map(function(o){ var lbl=g==="semana"?("Semana de "+dShort(o.k)):(g==="mes"?mLbl(o.k):o.k); var a=avgOf(o.ps);
+        return '<div class="lr"><div class="lr-d"><b>'+lbl+'</b><small>'+o.ps.length+' '+(o.ps.length===1?word:words)+' · máx. '+Math.max.apply(null,o.ps)+' · mín. '+Math.min.apply(null,o.ps)+'</small><span class="lr-bar"><i style="--w:'+(a/gmax).toFixed(3)+'"></i></span></div><div class="lr-v"><b>'+r0(a)+'</b><span class="dl eq">média</span></div></div>'; }).join("")+'</div>';
+    }
+    var listBlock='<div class="stat-block"><h4>Presenças '+(g==="culto"||g==="ebd"?('por '+word):(g==="tipo"?'por tipo de culto':('por '+(g==="semana"?'semana':'mês'))))+'</h4>'+chips+list+'</div>';
+    var pdfBtn='<button class="hist-export" id="'+(isE?'genPdfEbd':'genPdf')+'" type="button">Gerar relatório geral'+(isE?' da EBD':'')+' (PDF)</button>';
+    cont.innerHTML=head+hero+kpis+trend+listBlock+comp+pdfBtn;
+    wireP();
+    var lb=cont.querySelector(".lst-btn"); if(lb)lb.addEventListener("click",function(){ var m=cont.querySelector(".lst-more"); if(!m)return; m.hidden=!m.hidden; lb.textContent=m.hidden?("Mostrar todos ("+it.length+")"):"Mostrar menos"; });
+    cont.querySelectorAll(".gch").forEach(function(bt){bt.addEventListener("click",function(){statsGroup[kind]=bt.getAttribute("data-g"); renderStats();});});
+    var rd=document.getElementById("tRead");
+    cont.querySelectorAll(".tp").forEach(function(gp){gp.addEventListener("click",function(){
+      cont.querySelectorAll(".tp.on").forEach(function(o){o.classList.remove("on");}); gp.classList.add("on");
+      var x=it[parseInt(gp.getAttribute("data-i"),10)]; var df=x.p-avg;
+      if(rd)rd.innerHTML='<b>'+dDay(x.d)+', '+dShort(x.d)+'</b> · '+(isE?'EBD':esc2(x.t))+' · <b>'+x.p+'</b> presentes <span class="dl '+(df>=0?"up":"down")+'">'+(df>=0?"+":"−")+r0(Math.abs(df))+' vs média</span>';
+    });});
+    var tps=cont.querySelectorAll(".tp"); if(tps.length){ tps[tps.length-1].dispatchEvent(new Event("click")); }
+    var pb=document.getElementById(isE?"genPdfEbd":"genPdf"); if(pb)pb.addEventListener("click",function(){ if(isE)ebdGeneralPdf(recs,periodLabel); else generalPdf(recs,periodLabel); });
+  }
   function renderStats(){
     if(statsView==="ebd"){renderStatsEbd();return;}
     var cont=document.getElementById("statsBody");
@@ -1634,24 +1793,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var recs=getHist().filter(inPeriod).filter(isCultoRec);
     function wireP(){wireView(cont);cont.querySelectorAll(".sper").forEach(function(bt){bt.addEventListener("click",function(){statsPeriod=bt.getAttribute("data-p");renderStats();});});var f=document.getElementById("stFrom"),t=document.getElementById("stTo");if(f)f.addEventListener("change",function(){statsFrom=f.value;renderStats();});if(t)t.addEventListener("change",function(){statsTo=t.value;renderStats();});}
     if(recs.length===0){cont.innerHTML=periodBar+rangeBar+'<div class="hist-empty ilu-h"><b>Sem cultos neste período</b><span>Escolha outro período ou registe um culto.</span></div>';wireP();return;}
-    var s=computeStats(recs);
-    var cards='<div class="stat-cards">'+statCard("Cultos",s.n)+statCard("Presentes",s.totalPresencas)+statCard("Média/culto",s.media)+statCard("Visitantes",s.totalVis)+statCard("Novos conv.",s.totalNovos)+statCard("Anciãos e anciãs",s.totalAnc)+statCard("Membros Ceia",s.totalCeiaM)+statCard("Tomaram Ceia",s.totalCeiaT)+'</div>';
-    var catRows=CATS.map(function(c){return '<tr><td>'+c.name+'</td><td>'+s.cat[c.name].total+'</td><td>'+s.cat[c.name].media+'</td></tr>';}).join("");
-    var catTable='<div class="stat-block"><h4>Por categoria</h4><table class="stat-table"><thead><tr><th>Categoria</th><th>Total</th><th>Média</th></tr></thead><tbody>'+catRows+'</tbody></table></div>';
-    var tipoRows=Object.keys(s.tipo).map(function(t){return '<tr><td>'+t+'</td><td>'+s.tipo[t].n+'</td><td>'+s.tipo[t].media+'</td></tr>';}).join("");
-    var tipoTable='<div class="stat-block"><h4>Por tipo de culto</h4><table class="stat-table"><thead><tr><th>Tipo</th><th>Nº</th><th>Média</th></tr></thead><tbody>'+tipoRows+'</tbody></table></div>';
-    var monthKeys=Object.keys(s.byMonth).sort();
-    var monthItems=monthKeys.map(function(m){return {label:mLbl(m), value:s.byMonth[m].p};});
-    var chartMonth=monthItems.length?'<div class="stat-block"><h4>Presenças por mês</h4>'+svgBars(monthItems)+'</div>':'';
-    var catItems=CATS.map(function(c){return {label:c.name, value:s.cat[c.name].total};});
-    var chartCat='<div class="stat-block"><h4>Por categoria</h4>'+svgHBars(catItems,"#A3A3A3")+'</div>';
-    var tipoItems=Object.keys(s.tipo).map(function(t){return {label:tShort(t), value:s.tipo[t].n};});
-    var chartTipo='<div class="stat-block"><h4>Cultos por tipo</h4>'+svgHBars(tipoItems,"#A3A3A3")+'</div>';
-    var mAnc=s.n?Math.round(s.totalAnc/s.n):0,mAncP=s.n?Math.round(s.totalAncPai/s.n):0,mAncM=s.n?Math.round(s.totalAncMae/s.n):0,mVis=s.n?Math.round(s.totalVis/s.n):0,mNov=s.n?Math.round(s.totalNovos/s.n):0;
-    var indTable='<div class="stat-block"><h4>Indicadores (total e média por culto)</h4><table class="stat-table"><thead><tr><th>Indicador</th><th>Total</th><th>Média</th></tr></thead><tbody><tr><td>Anciãos</td><td>'+s.totalAncPai+'</td><td>'+mAncP+'</td></tr><tr><td>Anciãs</td><td>'+s.totalAncMae+'</td><td>'+mAncM+'</td></tr><tr><td>Anciãos e anciãs (total)</td><td>'+s.totalAnc+'</td><td>'+mAnc+'</td></tr><tr><td>Visitantes</td><td>'+s.totalVis+'</td><td>'+mVis+'</td></tr><tr><td>Novos convertidos</td><td>'+s.totalNovos+'</td><td>'+mNov+'</td></tr></tbody></table></div>';
-    cont.innerHTML=periodBar+rangeBar+cards+chartMonth+'<div class="charts-grid">'+chartCat+chartTipo+'</div>'+catTable+tipoTable+indTable+'<button class="hist-export" id="genPdf" type="button">Gerar relatório geral (PDF)</button>';
-    wireP();
-    document.getElementById("genPdf").addEventListener("click",function(){ generalPdf(recs,periodLabel); });
+    buildInsights("culto",recs,cont,periodBar+rangeBar,periodLabel,wireP);
   }
   function ensureEcharts(cb){
     if(window.echarts){cb();return;}
@@ -1903,16 +2045,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var recs=getHist().filter(inPeriod).filter(isEbdRec);
     function wireP(){wireView(cont);cont.querySelectorAll(".sper").forEach(function(bt){bt.addEventListener("click",function(){statsPeriod=bt.getAttribute("data-p");renderStats();});});var f=document.getElementById("stFrom"),t=document.getElementById("stTo");if(f)f.addEventListener("change",function(){statsFrom=f.value;renderStats();});if(t)t.addEventListener("change",function(){statsTo=t.value;renderStats();});}
     if(recs.length===0){cont.innerHTML=periodBar+rangeBar+'<div class="hist-empty ilu-h"><b>Sem EBD neste período</b><span>Escolha outro período ou registe uma EBD.</span></div>';wireP();return;}
-    var s=computeEbd(recs);
-    var cards='<div class="stat-cards">'+statCard("EBD realizadas",s.n)+statCard("Presentes",s.total)+statCard("Média por EBD",s.media)+statCard("Maior presença",s.max)+statCard("Novos convertidos",s.novos)+'</div>';
-    var monthKeys=Object.keys(s.byMonth).sort();
-    var chartMonth=monthKeys.length?'<div class="stat-block"><h4>Presenças por mês</h4>'+svgBars(monthKeys.map(function(m){return {label:mLbl(m),value:s.byMonth[m].p};}))+'</div>':'';
-    var chartCls='<div class="stat-block"><h4>Presenças por classe</h4>'+svgHBars(EBD_CLASSES.map(function(c,i){return {label:EBD_SHORT[i],value:s.cls[c].total};}),"#A3A3A3")+'</div>';
-    var rows=EBD_CLASSES.map(function(c){return '<tr><td>'+c+'</td><td>'+s.cls[c].total+'</td><td>'+s.cls[c].media+'</td></tr>';}).join("");
-    var tbl='<div class="stat-block"><h4>Por classe (total e média por EBD)</h4><table class="stat-table"><thead><tr><th>Classe</th><th>Total</th><th>Média</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
-    cont.innerHTML=periodBar+rangeBar+cards+chartMonth+chartCls+tbl+'<button class="hist-export" id="genPdfEbd" type="button">Gerar relatório geral da EBD (PDF)</button>';
-    wireP();
-    document.getElementById("genPdfEbd").addEventListener("click",function(){ ebdGeneralPdf(recs,periodLabel); });
+    buildInsights("ebd",recs,cont,periodBar+rangeBar,periodLabel,wireP);
   }
 
   function showTab(name){
@@ -2145,7 +2278,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var W=doc.internal.pageSize.getWidth(), M=40;
     var s=computeStats(recs);
     var y=drawPdfHeader(doc,W,"Relatório Geral",periodLabel,"Estatística dos cultos · "+recs.length+" culto(s)");
-    y=pdfHero(doc,M,y,s.totalPresencas,"Total de presentes no período",[{v:s.n,l:"Cultos"},{v:s.media,l:"Média por culto"},{v:s.totalVis,l:"Visitantes"},{v:s.totalNovos,l:"Novos convertidos"}]);
+    var _ps=recs.map(function(r){return r.total||0;}); var _mx=_ps.length?Math.max.apply(null,_ps):0, _mn=_ps.length?Math.min.apply(null,_ps):0;
+    y=pdfHero(doc,M,y,s.media,"Média de presentes por culto",[{v:s.n,l:"Cultos no período"},{v:_mx,l:"Maior presença"},{v:_mn,l:"Menor presença"},{v:(s.n?(Math.round(s.totalVis/s.n*10)/10).toString().replace(".",","):0),l:"Visitantes por culto"}]);
     y=pdfSec(doc,M,y,"Indicadores");
     y=pdfKV(doc,M,y,[["Total de anciãos e anciãs",String(s.totalAnc)],["Anciãos",String(s.totalAncPai)],["Anciãs",String(s.totalAncMae)],["Membros participantes (Ceia)",String(s.totalCeiaM)],["Membros que tomaram a Ceia",String(s.totalCeiaT)]],200);
     var cv=CATS.map(function(c){return s.cat[c.name].total;}), cm=Math.max.apply(null,cv.concat([1]));
@@ -2178,7 +2312,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var W=doc.internal.pageSize.getWidth(), M=40;
     var s=computeEbd(recs);
     var y=drawPdfHeader(doc,W,"Relatório Geral da EBD",periodLabel,"Escola Bíblica Dominical · "+recs.length+" EBD");
-    y=pdfHero(doc,M,y,s.total,"Total de presentes no período",[{v:s.n,l:"EBD realizadas"},{v:s.media,l:"Média por EBD"},{v:s.max,l:"Maior presença"},{v:s.novos,l:"Novos convertidos"}]);
+    y=pdfHero(doc,M,y,s.media,"Média de presentes por EBD",[{v:s.n,l:"EBD no período"},{v:s.max,l:"Maior presença"},{v:s.novos,l:"Novos convertidos"}]);
     var cv=EBD_CLASSES.map(function(c){return s.cls[c].total;}), cm=Math.max.apply(null,cv.concat([1]));
     y=pdfSec(doc,M,y,"Por classe");
     y=pdfTable(doc,M,y,{head:["Classe","Total","Média","Distribuição"],body:EBD_CLASSES.map(function(c,i){return [c,String(cv[i]),String(s.cls[c].media),""];}),
@@ -2356,7 +2490,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   if(bar){ bar.addEventListener("click",function(){setTimeout(placeInd,0);}); window.addEventListener("resize",placeInd); setTimeout(placeInd,50); new MutationObserver(placeInd).observe(bar,{subtree:true,attributes:true,attributeFilter:["class"]}); }
   /* barra fixa com o total quando o painel sai do ecrã */
   var lb=document.getElementById("liveBar"), ln=document.getElementById("liveNum"), lt=document.getElementById("liveTxt"), ls=document.getElementById("liveSeg");
-  function activeHero(){ var p=document.querySelector(".page.active"); return p?p.querySelector(".total"):null; }
+  function activeHero(){ var p=document.querySelector(".page.active"); if(!p||(p.id!=="page-registo"&&p.id!=="page-ebd"))return null; return p.querySelector(".total"); }
   function syncLive(){
     var p=document.querySelector(".page.active"); var h=activeHero(); if(!h||!lb){ if(lb)lb.classList.remove("show"); return; }
     var big=h.querySelector(".big"); ln.textContent=big?big.textContent:"0";
